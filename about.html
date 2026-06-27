@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width", initial-scale="1.0">
+        <title>About Us - Golden Taste</title>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+        <style>
+            /* ── CSS Variables ─────────────────────────────── */
+                :root {
+                    --dark-red:  #8B0000;
+                    --gold:      #D4AF37;
+                    --cream:     #FFF8E7;
+                    --dark-gray: #333333;
+                    --gold-light:#e8c94a;
+                    --shadow:    0 4px 24px rgba(139,0,0,0.11);
+                }
+
+                /* ── Reset & Base ──────────────────────────────── */
+                 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+                html { scroll-behavior: smooth; }
+                body {
+                    font-family: 'Lato', sans-serif;
+                    background: var(--cream);
+                    color: var(--dark-gray);
+                    overflow-x: hidden;
+                }
+
+                img { max-width: 100%; display: block; }
+                a   { text-decoration: none; color: inherit; }
+
+                ::-webkit-scrollbar { width: 6px; }
+                ::-webkit-scrollbar-track { background: var(--cream); }
+                ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+                /* ── NAV (identical to Home Page) ─────────────── */
+                nav {
+                    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+                    display: flex; align-items: center; justify-content: space-between;
+                    padding: 0 5%; height: 72px;
+                    background: rgba(10,0,0,0.88);
+                    backdrop-filter: blur(10px);
+                    border-bottom: 1px solid rgba(212,175,55,0.25);
+                    transition: background 0.3s;
+                }
+                nav.scrolled { background: rgba(10,0,0,0.97); }
+
+                .nav-logo { display: flex; align-items: center; gap: 10px; }
+                .nav-logo .logo-icon {
+                    width: 38px; height: 38px; background: var(--gold);
+                    border-radius: 50%; display: grid; place-items: center;
+                    font-family: 'Playfair Display', serif;
+                    font-size: 1.1rem; font-weight: 700; color: var(--dark-red);
+                }
+                .nav-logo span {
+                    font-family: 'Playfair Display', serif;
+                    font-size: 1.2rem; color: var(--cream); letter-spacing: 0.04em;
+                }
+                .nav-links { display: flex; gap: 2rem; list-style: none; }
+                .nav-links a {
+                    color: rgba(255,248,231,0.85);
+                    font-size: 0.88rem; letter-spacing: 0.1em; text-transform: uppercase;
+                    font-weight: 700; padding: 4px 0;
+                    border-bottom: 2px solid transparent;
+                    transition: color 0.2s, border-color 0.2s;
+                }
+                .nav-links a:hover,
+                .nav-links a.active { color: var(--gold); border-color: var(--gold); }
+
+                .hamburger {
+                    display: none; flex-direction: column; gap: 5px;
+                    background: none; border: none; cursor: pointer; padding: 4px;
+                }
+                .hamburger span {
+                    display: block; width: 24px; height: 2px;
+                    background: var(--gold); border-radius: 2px;
+                    transition: transform 0.3s, opacity 0.3s;
+                }
+                .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+                .hamburger.open span:nth-child(2) { opacity: 0; }
+                .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+                .mobile-menu {
+                    display: none; position: fixed; top: 72px; left: 0; width: 100%; z-index: 999;
+                    background: rgba(10,0,0,0.97);
+                    flex-direction: column; align-items: center;
+                    max-height: 0; overflow: hidden;
+                    transition: max-height 0.4s ease, padding 0.3s;
+                }
+                .mobile-menu.open { max-height: 400px; padding: 1.5rem 0; }
+                .mobile-menu a {
+                    color: var(--cream); font-size: 1rem; letter-spacing: 0.1em;
+                    text-transform: uppercase; font-weight: 700;
+                    padding: 0.85rem 2rem; width: 100%; text-align: center;
+                    border-bottom: 1px solid rgba(212,175,55,0.12);
+                    transition: color 0.2s, background 0.2s;
+                }
+                .mobile-menu a:hover { color: var(--gold); background: rgba(212,175,55,0.06); }
+
+                /* ── PAGE HERO BANNER ──────────────────────────── */
+                .page-hero {
+                    position: relative;
+                    height: 420px;
+                    display: flex; align-items: center; justify-content: center;
+                    overflow: hidden;
+                    margin-top: 72px;
+                }
+                .page-hero-bg {
+                    position: absolute; inset: 0;
+                    background:
+                        linear-gradient(to bottom, rgba(30,0,0,0.75) 0%, rgba(10,0,0,0.65) 100%),
+                        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80')
+                        center/cover no-repeat;
+                }
+                /* Decorative corner frame */
+                .page-hero-frame {
+                    position: absolute; inset: 1.5rem;
+                    border: 1px solid rgba(212,175,55,0.25); pointer-events: none;
+                }
+                .page-hero-frame::before, .page-hero-frame::after {
+                    content: ''; position: absolute;
+                    width: 36px; height: 36px; border-color: var(--gold); border-style: solid;
+                }
+                .page-hero-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+                .page-hero-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+                .page-hero-content {
+                    position: relative; z-index: 2; text-align: center; padding: 0 1.5rem;
+                    animation: fadeUp 0.9s ease both;
+                }
+                .page-hero-tag {
+                    display: inline-block; margin-bottom: 1rem;
+                    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+                    color: var(--gold); border: 1px solid rgba(212,175,55,0.45);
+                    padding: 5px 18px; border-radius: 2px;
+                }
+                .page-hero-title {
+                    font-family: 'Playfair Display', serif;
+                    font-size: clamp(2.2rem, 5vw, 3.8rem);
+                    color: var(--cream); font-weight: 700; line-height: 1.1;
+                }
+                .page-hero-title em { color: var(--gold); font-style: italic; }
+
+                /* Breadcrumb */
+                .breadcrumb {
+                    position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+                    z-index: 2; font-size: 0.78rem; letter-spacing: 0.1em;
+                    color: rgba(255,248,231,0.5);
+                }
+                .breadcrumb span { color: var(--gold); }
+
+                /* ── SHARED UTILITIES ──────────────────────────── */
+                section { padding: 5.5rem 5%; }
+
+                .section-label {
+                    text-align: center; margin-bottom: 0.5rem;
+                    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+                    color: var(--gold); font-weight: 700;
+                }
+                .section-title {
+                    text-align: center; margin-bottom: 0.7rem;
+                    font-family: 'Playfair Display', serif;
+                    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+                    color: var(--dark-gray); line-height: 1.2;
+                }
+                .section-sub {
+                    text-align: center; max-width: 560px; margin: 0 auto 3rem;
+                    color: #666; font-size: 0.97rem; line-height: 1.75;
+                }
+                .divider {
+                    display: flex; align-items: center; gap: 1rem;
+                    margin: 0 auto 3.5rem; max-width: 220px;
+                }
+                .divider::before, .divider::after {
+                    content: ''; flex: 1; height: 1px; background: var(--gold);
+                }
+                .divider-icon { color: var(--gold); font-size: 1rem; flex-shrink: 0; }
+
+                @keyframes fadeUp {
+                    from { opacity: 0; transform: translateY(28px); }
+                    to   { opacity: 1; transform: translateY(0); }
+                }
+                .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+                .reveal.visible { opacity: 1; transform: translateY(0); }
+
+                /* ── STORY SECTION ─────────────────────────────── */
+                #story { background: #fff; }
+                .story-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 4rem; align-items: center;
+                    max-width: 1100px; margin: 0 auto;
+                }
+                .story-img-wrap {
+                    position: relative; border-radius: 4px; overflow: hidden;
+                    box-shadow: var(--shadow);
+                }
+                .story-img-wrap img { width: 100%; height: 420px; object-fit: cover; }
+                /* Gold accent badge on image */
+                .story-img-badge {
+                    position: absolute; bottom: 24px; left: -24px;
+                    background: var(--dark-red); color: var(--gold);
+                    padding: 18px 28px; border-radius: 2px;
+                    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+                    text-align: center;
+                }
+                .story-img-badge .num {
+                    font-family: 'Playfair Display', serif;
+                    font-size: 2.4rem; font-weight: 700; line-height: 1;
+                }
+                .story-img-badge .label {
+                    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+                }
+
+                .story-text .section-label,
+                .story-text .section-title { text-align: left; }
+                .story-text .section-title { margin-bottom: 1.2rem; }
+                .story-text p {
+                    color: #555; font-size: 0.97rem; line-height: 1.8;
+                    margin-bottom: 1rem;
+                }
+                .story-text p:last-of-type { margin-bottom: 1.6rem; }
+                .story-signature {
+                    font-family: 'Playfair Display', serif;
+                    font-size: 1.5rem; font-style: italic;
+                    color: var(--dark-red); margin-top: 0.5rem;
+                }
+                .story-signature small {
+                    display: block; font-size: 0.75rem; font-style: normal;
+                    font-family: 'Lato', sans-serif; letter-spacing: 0.1em;
+                    text-transform: uppercase; color: #888; margin-top: 2px;
+                }
+
+                /* ── MISSION & VISION ──────────────────────────── */
+                #mission { background: var(--cream); }
+                .mv-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                    gap: 2rem; max-width: 900px; margin: 0 auto;
+                }
+                .mv-card {
+                    background: #fff; border-radius: 4px;
+                    padding: 2.5rem 2rem; text-align: center;
+                    box-shadow: var(--shadow);
+                    border-top: 4px solid var(--gold);
+                    transition: transform 0.3s;
+                }
+                .mv-card:hover { transform: translateY(-5px); }
+                .mv-icon {
+                    width: 64px; height: 64px; border-radius: 50%;
+                    background: var(--dark-red); color: var(--gold);
+                    display: grid; place-items: center;
+                    margin: 0 auto 1.4rem; font-size: 1.7rem;
+                }
+                .mv-card h3 {
+                    font-family: 'Playfair Display', serif;
+                    font-size: 1.45rem; color: var(--dark-gray); margin-bottom: 0.9rem;
+                }
+                .mv-card p { color: #666; font-size: 0.93rem; line-height: 1.75; }
+
+                /* ── FRESH INGREDIENTS ─────────────────────────── */
+                #ingredients { background: var(--dark-red); overflow: hidden; }
+                .ingredients-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 4rem; align-items: center;
+                    max-width: 1100px; margin: 0 auto;
+                }
+                .ingredients-img {
+                    border-radius: 4px; overflow: hidden;
+                    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+                    position: relative;
+                }
+                .ingredients-img img { width: 100%; height: 400px; object-fit: cover; }
+                /* Overlay quote */
+                .ingredients-img-overlay {
+                    position: absolute; bottom: 0; left: 0; right: 0;
+                    background: linear-gradient(to top, rgba(139,0,0,0.9), transparent);
+                    padding: 2rem 1.5rem 1.5rem;
+                    color: var(--gold);
+                    font-family: 'Playfair Display', serif;
+                    font-style: italic; font-size: 1.05rem; line-height: 1.5;
+                }
+
+                .ingredients-text .section-label { text-align: left; color: var(--gold-light); }
+                .ingredients-text .section-title { text-align: left; color: var(--cream); margin-bottom: 1.2rem; }
+                .ingredients-text p { color: rgba(255,248,231,0.8); font-size: 0.97rem; line-height: 1.8; margin-bottom: 1.1rem; }
+
+                .ingredients-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.5rem; }
+                .ingredients-list li {
+                    display: flex; align-items: flex-start; gap: 0.75rem;
+                    color: rgba(255,248,231,0.85); font-size: 0.93rem; line-height: 1.5;
+                }
+                .ingredients-list li .check {
+                    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+                    background: var(--gold); color: var(--dark-red);
+                    display: grid; place-items: center; font-size: 0.75rem; font-weight: 700;
+                    margin-top: 1px;
+                }
+
+                /* ── CHEFS SECTION ─────────────────────────────── */
+                #chefs { background: #fff; }
+                .chefs-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                    gap: 2rem; max-width: 1100px; margin: 0 auto;
+                }
+                .chef-card {
+                    background: var(--cream); border-radius: 4px;
+                    overflow: hidden; box-shadow: var(--shadow);
+                    transition: transform 0.3s, box-shadow 0.3s;
+                    text-align: center;
+                }
+                .chef-card:hover {
+                    transform: translateY(-6px);
+                    box-shadow: 0 16px 40px rgba(139,0,0,0.16);
+                }
+                .chef-img-wrap { position: relative; overflow: hidden; height: 280px; }
+                .chef-img-wrap img {
+                    width: 100%; height: 100%; object-fit: cover; object-position: top;
+                    transition: transform 0.5s ease;
+                }
+                .chef-card:hover .chef-img-wrap img { transform: scale(1.05); }
+                /* Gold bar on hover */
+                .chef-img-wrap::after {
+                    content: '';
+                    position: absolute; bottom: 0; left: 0; right: 0;
+                    height: 4px; background: var(--gold);
+                    transform: scaleX(0); transform-origin: left;
+                    transition: transform 0.35s ease;
+                }
+                .chef-card:hover .chef-img-wrap::after { transform: scaleX(1); }
+
+                .chef-body { padding: 1.6rem 1.4rem 1.8rem; }
+                .chef-name {
+                    font-family: 'Playfair Display', serif;
+                    font-size: 1.3rem; font-weight: 700; color: var(--dark-gray);
+                    margin-bottom: 0.25rem;
+                }
+                .chef-position {
+                    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+                    color: var(--gold); font-weight: 700; margin-bottom: 1rem;
+                }
+                .chef-desc { color: #666; font-size: 0.91rem; line-height: 1.7; }
+
+                /* ── FOOTER (identical to Home Page) ──────────── */
+                footer {
+                    background: #0a0000; color: rgba(255,248,231,0.65);
+                    text-align: center; padding: 3rem 5% 2rem;
+                    border-top: 1px solid rgba(212,175,55,0.18);
+                }
+                .footer-logo {
+                    font-family: 'Playfair Display', serif;
+                    font-size: 1.8rem; color: var(--gold);
+                    margin-bottom: 0.5rem; letter-spacing: 0.03em;
+                }
+                .footer-tagline {
+                    font-size: 0.8rem; letter-spacing: 0.18em;
+                    text-transform: uppercase; color: rgba(212,175,55,0.55);
+                    margin-bottom: 1.5rem;
+                }
+                .footer-links {
+                    display: flex; justify-content: center; gap: 2rem;
+                    flex-wrap: wrap; list-style: none; margin-bottom: 2rem;
+                }
+                .footer-links a {
+                    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+                    color: rgba(255,248,231,0.5); transition: color 0.2s;
+                }
+                .footer-links a:hover { color: var(--gold); }
+                .footer-copy {
+                    font-size: 0.78rem; color: rgba(255,248,231,0.3);
+                    border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem;
+                }
+
+                /* ── RESPONSIVE ────────────────────────────────── */
+                @media (max-width: 900px) {
+                    .story-grid,
+                    .ingredients-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+                    .story-img-badge { left: 12px; }
+                    .story-text .section-label,
+                    .story-text .section-title { text-align: center; }
+                    .story-text p { text-align: center; }
+                    .story-signature { text-align: center; }
+                    .ingredients-text .section-label,
+                    .ingredients-text .section-title { text-align: center; }
+                    .ingredients-text p { text-align: center; }
+                    .ingredients-list { align-items: center; }
+                }
+                @media (max-width: 768px) {
+                    .nav-links { display: none; }
+                    .hamburger { display: flex; }
+                    .mobile-menu { display: flex; }
+                    section { padding: 4rem 6%; }
+                    .page-hero { height: 320px; }
+                }
+        </style>
+    </head>
+    <body>
+
+        <!--------- NAV ------------->
+        <nav id="navbar">
+            <div class="nav-logo">
+                <div class="logo-icon">G</div>
+                <span>Golden Taste</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+
+        <!-------------Mobile Menu------------------->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="home.html" onclick="closeMobile()">Home</a>
+            <a href="#" onclick="closeMobile()">About</a>
+            <a href="menu.html" onclick="closeMobile()">Menu</a>
+            <a href="gallery.html" onclick="closeMobile()">Gallery</a>
+            <a href="contact.html" onclick="closeMobile()">Contact</a>
+        </div>
+
+        <!---------Page Hero---------->
+        <div class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="page-hero-frame"></div>
+            <div class="page-hero-content">
+                <div class="page-hero-tag">Our Story</div>
+                <h1 class="page-hero-title">
+                    About <em>Golden Taste</em>
+                </h1>
+            </div>
+            <div class="breadcrumb">Home &nbsp;/&nbsp; <span>About Us</span></div>
+        </div>
+
+        <!-------Story Section------>
+        <section id="story">
+            <div class="story-grid">
+
+                <div class="story-img-wrap reveal">
+                    <img 
+                        src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=800&q=80"
+                        alt="Golden Taste Restaurant interior"
+                        loading="lazy"
+                    />
+                    <div class="story-img-badge">
+                        <div class="num">10</div>
+                        <div class="label">Years of<br>Excellence</div>
+                    </div>
+                </div>
+
+                <div class="story-text reveal">
+                    <p class="section-label">Our Story</p>
+                    <h2 class="section-title">A Passion for Exceptional Taste</h2>
+                    <p>
+                        Golden Taste began with a simple idea — to create a place where guests can enjoy delicious food, warm hospitality, and unforgettable dining experiences.
+                    </p>
+                    <p>
+                        Our chefs carefully prepare every dish using fresh ingredients and creative techniques. We believe every meal should be made with passion and served with care.
+                    </p>
+                    <p>
+                        Today, Golden Taste continues to bring people together through quality cuisine, elegant atmosphere, and a commitment to excellence.
+                    </p>
+                    <div class="story-signature">
+                        Golden Taste Team
+                        <small>Restaurant & Culinary Team</small>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!----------Mission & Vission--------->
+        <section id="mission">
+            <p class="section-label">What We Believe</p>
+            <h2 class="section-title">Our Mission & Vision</h2>
+            <p class="section-sub">
+                At Golden Taste, our mission is to create memorable dining experiences by serving delicious food, providing excellent service, and welcoming every guest with warmth.
+            </p>
+            <div class="divider"><span class="divider-icon">✦</span></div>
+
+            <div class="mv-grid">
+                <div class="mv-card reveal">
+                    <div class="mv-icon">🎯</div>
+                    <h3>Our Mission</h3>
+                    <p>
+                        To provide our guests with delicious meals made from fresh ingredients, excellent service, and a memorable dining experience. At Golden Taste, we focus on quality, creativity, and creating a warm atmosphere where everyone feels welcome.
+                    </p>
+                </div>
+
+                <div class="mv-card reveal">
+                    <div class="mv-icon">🌟</div>
+                    <h3>Our Vision</h3>
+                    <p>
+                        To become a trusted restaurant known for exceptional taste, outstanding hospitality, and unforgettable moments. We aim to continuously improve our cuisine while bringing people together through the joy of food.
+                    </p>
+                </div>
+
+            </div>   
+        </section>
+
+        <!--------Fresh Ingredients-------->
+        <section id="ingredients">
+            <div class="ingredients-grid">
+
+                <div class="ingredients-img reveal">
+                    <img
+                        src="https://images.unsplash.com/photo-1498579150354-977475b7ea0b?w=800&q=80"
+                        alt="Fresh ingredients prepared for Golden Taste dishes"
+                        loading="lazy"
+                    />
+                    <div class="ingredients-img-overlay">
+                        "Great taste begins with fresh ingredients and passion."
+                    </div>
+                </div>
+
+                <div class="ingredients-text reveal">
+                    <p class="section-label">Fresh & Quality</p>
+                    <h2 class="section-title" style="color: var(--cream);">We Choose Only the Best Ingredients</h2>
+                    <p>
+                        At Golden Taste, we believe great food begins with fresh and high-quality ingredients. Every ingredient is carefully selected to create delicious meals with rich flavors and excellent quality.
+                    </p>
+                    <p>
+                        Our chefs combine fresh produce, premium ingredients, and creative techniques to prepare every dish with passion and care.
+                    </p>
+                    <ul class="ingredients-list">
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Fresh vegetables and ingredients selected daily for our dishes</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>High-quality meats and seafood prepared with care</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Carefully chosen spices and herbs for authentic flavors</span>
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            <span>Fresh ingredients prepared by our skilled culinary team</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!---------Meet Our Chefs----------->
+        <section id="chefs">
+
+            <p class="section-label">The Team</p>
+
+            <h2 class="section-title">Meet Our Culinary Team</h2>
+
+            <p class="section-sub">
+                Our dedicated culinary team creates every dish with passion,
+                creativity, and attention to quality.
+            </p>
+
+            <div class="divider"><span class="divider-icon">✦</span></div>
+
+
+            <div class="chefs-grid">
+
+
+            <!-- Team 1 -->
+            <div class="chef-card reveal">
+                <div class="chef-img-wrap">
+                    <img
+                    src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80"
+                    alt="Golden Taste culinary team"
+                    loading="lazy"
+                    />
+                </div>
+
+                <div class="chef-body">
+
+                    <h3 class="chef-name">Executive Chef</h3>
+
+                    <p class="chef-position">
+                        Kitchen Leadership
+                    </p>
+
+                    <p class="chef-desc">
+                        Our executive chef team manages every recipe and ensures
+                        each dish meets our standards of taste, quality, and presentation.
+                    </p>
+
+                </div>
+            </div>
+
+
+
+            <!-- Team 2 -->
+            <div class="chef-card reveal">
+
+                <div class="chef-img-wrap">
+                    <img
+                    src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=600&q=80"
+                    alt="Golden Taste pastry team"
+                    loading="lazy"
+                    />
+                </div>
+
+                <div class="chef-body">
+
+                    <h3 class="chef-name">
+                        Pastry Team
+                    </h3>
+
+                    <p class="chef-position">
+                        Desserts & Special Creations
+                    </p>
+
+                    <p class="chef-desc">
+                        Our pastry team prepares delightful desserts using
+                        creative ideas and carefully selected ingredients.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Team 3 -->
+            <div class="chef-card reveal">
+
+                <div class="chef-img-wrap">
+                    <img
+                    src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=600&q=80"
+                    alt="Golden Taste kitchen team"
+                    loading="lazy"
+                    />
+                </div>
+
+
+                <div class="chef-body">
+
+                    <h3 class="chef-name">
+                        Culinary Team
+                    </h3>
+
+                    <p class="chef-position">
+                        Food Preparation & Service
+                    </p>
+
+                    <p class="chef-desc">
+                        Our skilled kitchen team works together to deliver
+                        fresh, flavorful, and memorable dining experiences.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            </div>
+            </section>
+
+            <!--------------Footer------------->
+            <footer id="footer">
+                <div class="footer-logo">Golden Taste</div>
+                    <div class="footer-tagline">Authentic Flavors · Fine Dining · Est. 2026</div>
+                        <ul class="footer-links">
+                            <li><a href="home.html">Home</a></li>
+                            <li><a href="#">About</a></li>
+                            <li><a href="menu.html">Menu</a></li>
+                            <li><a href="#ingredients">Gallery</a></li>
+                            <li><a href="#footer">Contact</a></li>
+                            <li><a href="#footer">Reservations</a></li>
+                        </ul>
+                    <p class="footer-copy">
+                         &copy; 2026 Golden Taste Restaurant. All rights reserved. · 42 Gourmet Lane, City Center
+                    </p>
+            </footer>
+
+        
+        <!-----------Java Script------------>
+        <script>
+            //nav scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 50);
+            });
+
+            // Hamburger toggle
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('open');
+                mobileMenu.classList.toggle('open');
+            });
+            function closeMobile() {
+                hamburger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+            }
+
+            // Scroll-reveal for .reveal elements
+            const revealEls = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, i) => {
+                    if (entry.isIntersecting) {
+                        // Stagger siblings slightly
+                        const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+                        const idx = siblings.indexOf(entry.target);
+                        entry.target.style.transitionDelay = (idx * 0.12) + 's';
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                     }
+                 });
+            }, { threshold: 0.12 });
+            revealEls.forEach(el => revealObserver.observe(el));
+        </script>
+
+    </body>
+</html>

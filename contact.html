@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us – La Maison Rouge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red:    #8B0000;
+      --gold:   #D4AF37;
+      --cream:  #FFF8E7;
+      --dark:   #333333;
+      --red-dk: #6a0000;
+      --gold-lt:#e8c94b;
+      --shadow: 0 4px 24px rgba(0,0,0,.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--red);
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.5rem; height: 64px;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem; font-weight: 700;
+      color: var(--gold); letter-spacing: .04em;
+    }
+    .nav-brand span { color: var(--cream); font-style: italic; }
+    .nav-links { display: flex; gap: 0; list-style: none; }
+    .nav-links li a {
+      display: block; padding: .55rem 1.1rem;
+      color: var(--cream);
+      font-size: .88rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      border-radius: 4px;
+      transition: background .2s, color .2s;
+    }
+    .nav-links li a:hover,
+    .nav-links li a.active { background: var(--gold); color: var(--red); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--cream); border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; flex-direction: column;
+      background: var(--red-dk);
+      padding: .5rem 1.5rem 1rem;
+    }
+    .mobile-menu a {
+      color: var(--cream); padding: .65rem 0;
+      font-size: .9rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu.show { display: flex; }
+
+    /* ── HERO ── */
+     .page-hero {
+      position: relative; height: 380px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; 
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(30,0,0,0.78) 0%, rgba(10,0,0,0.68) 100%),
+        url('https://images.unsplash.com/photo-1663530761401-15eefb544889?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
+        center/cover no-repeat;
+    }
+    .page-hero-frame {
+      position: absolute; inset: 1.5rem;
+      border: 1px solid rgba(212,175,55,0.25); pointer-events: none;
+    }
+    .page-hero-frame::before, .page-hero-frame::after {
+      content: ''; position: absolute;
+      width: 36px; height: 36px; border-color: var(--gold); border-style: solid;
+    }
+    .page-hero-frame::before { top:-1px; left:-1px; border-width: 2px 0 0 2px; }
+    .page-hero-frame::after  { bottom:-1px; right:-1px; border-width: 0 2px 2px 0; }
+
+    .page-hero-content {
+      position: relative; z-index: 2; text-align: center; padding: 0 1.5rem;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--gold);
+      letter-spacing: .04em;
+      position: relative;
+    }
+    
+    .page-hero p {
+      margin-top: .9rem;
+      color: rgba(255,248,231,.8);
+      font-size: 1.05rem; font-weight: 300;
+      max-width: 540px; margin-left: auto; margin-right: auto;
+      position: relative;
+    }
+    .gold-divider {
+      margin: 1.4rem auto 0;
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      position: relative;
+    }
+
+    .breadcrumb {
+        position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+        z-index: 2; font-size: 0.78rem; letter-spacing: 0.1em;
+        color: rgba(255,248,231,0.5);
+    }
+    .breadcrumb span { color: var(--gold); }
+
+    /* ── SHARED SECTION STYLES ── */
+    section { padding: 4.5rem 1.5rem; }
+    .container { max-width: 1200px; margin: auto; }
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--red); margin-bottom: .6rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: #777; font-size: .97rem; font-weight: 300;
+      margin-bottom: 2.8rem;
+    }
+    .section-divider {
+      display: block; width: 60px; height: 3px;
+      background: var(--gold); margin: .8rem auto 2.8rem;
+      border-radius: 2px;
+    }
+
+    /* ── CONTACT INFO + FORM GRID ── */
+    #contact-section { background: var(--cream); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Info cards */
+    .info-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+    .info-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 2px 14px rgba(0,0,0,.08);
+      border-left: 4px solid var(--gold);
+      display: flex; align-items: flex-start; gap: 1rem;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.13);
+    }
+    .info-icon {
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .info-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--red);
+      margin-bottom: .35rem;
+    }
+    .info-text p {
+      font-size: .9rem; color: #555; line-height: 1.65;
+    }
+    .info-text a { color: var(--red); }
+    .info-text a:hover { color: var(--gold); text-decoration: underline; }
+
+    /* ── CONTACT FORM ── */
+    .form-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2.2rem 2rem;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--gold);
+    }
+    .form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--red);
+      margin-bottom: 1.6rem;
+    }
+    .form-group { margin-bottom: 1.3rem; }
+    .form-group label {
+      display: block;
+      font-size: .83rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      color: var(--dark); margin-bottom: .45rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: .65rem .9rem;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      font-family: 'Lato', sans-serif;
+      font-size: .95rem; color: var(--dark);
+      background: var(--cream);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,175,55,.18);
+    }
+    .form-group input.error,
+    .form-group textarea.error {
+      border-color: #c0392b;
+      box-shadow: 0 0 0 3px rgba(192,57,43,.13);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .error-msg {
+      display: none;
+      font-size: .8rem; color: #c0392b;
+      margin-top: .3rem;
+    }
+    .error-msg.show { display: block; }
+
+    .btn-submit {
+      display: inline-block;
+      background: var(--red); color: var(--cream);
+      border: none; cursor: pointer;
+      padding: .7rem 2rem;
+      border-radius: 6px;
+      font-family: 'Lato', sans-serif;
+      font-size: .9rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      transition: background .2s, transform .15s;
+      width: 100%;
+    }
+    .btn-submit:hover { background: var(--red-dk); transform: translateY(-2px); }
+    .btn-submit:active { transform: translateY(0); }
+
+    .success-banner {
+      display: none;
+      background: #e8f5e9; color: #2e7d32;
+      border: 1.5px solid #a5d6a7;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      font-size: .93rem; font-weight: 700;
+      margin-top: 1rem; text-align: center;
+    }
+    .success-banner.show { display: block; }
+
+    /* ── OPENING HOURS ── */
+    #hours-section { background: #f5ede0; }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .hours-card {
+      background: var(--cream);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      border-top: 4px solid var(--gold);
+    }
+    .hours-card-head {
+      background: var(--red);
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .hours-card-head span { font-size: 1.5rem; }
+    .hours-card-head h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold); font-size: 1.1rem;
+    }
+    .hours-table {
+      width: 100%; border-collapse: collapse;
+      padding: 0;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td {
+      padding: .65rem 1.5rem;
+      font-size: .9rem;
+    }
+    .hours-table td:last-child {
+      text-align: right; color: var(--red); font-weight: 700;
+    }
+    .hours-table tr.today { background: rgba(212,175,55,.12); }
+    .hours-table tr.today td:first-child { font-weight: 700; }
+    .hours-note {
+      padding: .8rem 1.5rem;
+      font-size: .82rem; color: #888; font-style: italic;
+      border-top: 1px solid rgba(0,0,0,.06);
+    }
+
+    /* ── MAP ── */
+    #map-section { padding: 0; }
+    .map-wrapper {
+      width: 100%; height: 420px;
+      border-top: 4px solid var(--gold);
+    }
+    .map-wrapper iframe {
+      width: 100%; height: 100%;
+      border: none; display: block;
+      filter: grayscale(20%);
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); color: rgba(255,248,231,.75); }
+    .footer-top {
+      max-width: 1200px; margin: auto;
+      padding: 3.5rem 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+    }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--gold); margin-bottom: .6rem;
+    }
+    .footer-tagline {
+      font-size: .85rem; font-style: italic;
+      color: rgba(255,248,231,.55); margin-bottom: 1rem;
+    }
+    .footer-col h4 {
+      font-size: .8rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid rgba(212,175,55,.25);
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { font-size: .87rem; margin-bottom: .5rem; }
+    .footer-col ul li a { transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-contact-line {
+      display: flex; align-items: flex-start; gap: .6rem;
+      font-size: .87rem; margin-bottom: .6rem;
+    }
+    .fc-icon { flex-shrink: 0; color: var(--gold); margin-top: 1px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      text-align: center; padding: 1.2rem 1.5rem;
+      font-size: .8rem; color: rgba(255,248,231,.4);
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 480px) {
+      .form-card { padding: 1.4rem 1rem; }
+      section { padding: 3rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">Golden<span>Taste</span></div>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="home.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="#">Services</a>
+    <a href="contact.html">Reservations</a>
+    <a href="contact.html" class="active">Contact</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+
+<div class="page-hero">
+<div class="page-hero-bg"></div>
+<div class="page-hero-frame"></div>
+<div class="page-hero-content">
+    <h1>Contact Us</h1>
+    <p>
+        Experience exceptional dining with Golden Taste. Contact us for reservations, celebrations, catering services, or any assistance. We are here to make every moment memorable.
+    </p>
+</div>
+<div class="breadcrumb">Home &nbsp;/&nbsp; <span>Contact</span></div>
+</div>
+
+
+<!-- CONTACT INFO + FORM -->
+<section id="contact-section">
+  <div class="container">
+    <h2 class="section-title fade-up">Let's Connect</h2>
+    <p class="section-sub fade-up">Reach out to Golden Taste for reservations, catering services, private events, or any questions. We are committed to making every dining experience memorable.</p>
+    <span class="section-divider fade-up"></span>
+
+    <div class="contact-grid">
+
+      <!-- Info Cards -->
+      <div class="info-cards">
+        <div class="info-card fade-up">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <h3>Phone Number</h3>
+            <p><a href="tel:+94112345678">+94 11 234 5678</a><br>
+            <a href="tel:+94777654321">+94 77 765 4321</a> (WhatsApp)</p>
+          </div>
+        </div>
+
+        <div class="info-card fade-up">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <h3>Email Address</h3>
+            <p><a href="mailto:info@goldentaste.lk">info@goldentaste.lk</a><br>
+            </p>
+          </div>
+        </div>
+
+        <div class="info-card fade-up">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <h3>Restaurant Address</h3>
+            <p>Golden Taste Restaurant, Colombo,<br>Western Province, Sri Lanka<br>Postal Code: 00300</p>
+          </div>
+        </div>
+
+        <div class="info-card fade-up">
+          <div class="info-icon">🌐</div>
+          <div class="info-text">
+            <h3>Follow Us</h3>
+            <p>
+              <a href="#">Facebook</a> &nbsp;·&nbsp;
+              <a href="#">Instagram</a> &nbsp;·&nbsp;
+              <a href="#">TripAdvisor</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="form-card fade-up">
+        <h3>Send Us a Message</h3>
+        <form id="contactForm" novalidate>
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Amara Silva" autocomplete="name"/>
+            <span class="error-msg" id="nameErr">Please enter your full name.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="e.g. amara@email.com" autocomplete="email"/>
+            <span class="error-msg" id="emailErr">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="e.g. Table reservation for 4"/>
+            <span class="error-msg" id="subjectErr">Please enter a subject.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message here…"></textarea>
+            <span class="error-msg" id="messageErr">Please enter a message (at least 20 characters).</span>
+          </div>
+
+          <button type="submit" class="btn-submit">Send Message</button>
+          <div class="success-banner" id="successBanner">
+            ✔ Thank you! Your message has been sent. We'll get back to you within 24 hours.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OPENING HOURS -->
+<section id="hours-section">
+  <div class="container">
+    <h2 class="section-title fade-up">Opening Hours</h2>
+    <p class="section-sub fade-up">We look forward to welcoming you</p>
+    <span class="section-divider fade-up"></span>
+
+    <div class="hours-grid">
+
+      <div class="hours-card fade-up">
+        <div class="hours-card-head">
+          <span>🗓️</span>
+          <h3>Weekly Schedule</h3>
+        </div>
+        <table class="hours-table">
+          <tbody id="hoursTableBody">
+            <tr><td>Monday</td><td>11:00 am – 10:00 pm</td></tr>
+            <tr><td>Tuesday</td><td>11:00 am – 10:00 pm</td></tr>
+            <tr><td>Wednesday</td><td>11:00 am – 10:00 pm</td></tr>
+            <tr><td>Thursday</td><td>11:00 am – 10:00 pm</td></tr>
+            <tr><td>Friday</td><td>11:00 am – 11:00 pm</td></tr>
+            <tr><td>Saturday</td><td>10:00 am – 11:00 pm</td></tr>
+            <tr><td>Sunday</td><td>10:00 am – 9:00 pm</td></tr>
+          </tbody>
+        </table>
+        <p class="hours-note">* Kitchen closes 30 minutes before closing time.</p>
+      </div>
+
+      <div class="hours-card fade-up">
+        <div class="hours-card-head">
+          <span>🍽️</span>
+          <h3>Service Hours</h3>
+        </div>
+        <table class="hours-table">
+          <tbody>
+            <tr><td>Lunch Service</td><td>11:30 am – 3:00 pm</td></tr>
+            <tr><td>Afternoon Tea</td><td>3:00 pm – 5:30 pm</td></tr>
+            <tr><td>Dinner Service</td><td>6:00 pm – Close</td></tr>
+            <tr><td>Private Events</td><td>By Arrangement</td></tr>
+            <tr><td>Catering Bookings</td><td>Mon – Fri, 9 am – 5 pm</td></tr>
+          </tbody>
+        </table>
+        <p class="hours-note">* For large group bookings please call ahead.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GOOGLE MAP -->
+<div id="map-section">
+  <div class="map-wrapper">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.9168741148754!2d79.84693897466882!3d6.904602019119247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25963120b1509%3A0x2db2c18a68712863!2sGalle%20Rd%2C%20Colombo!5e0!3m2!1sen!2slk!4v1717500000000!5m2!1sen!2slk"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="La Maison Rouge location on Google Maps">
+    </iframe>
+  </div>
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Golden Taste</div>
+      <div class="footer-tagline">Authentic Flavors · Fine Dining</div>
+      <p style="font-size:.85rem;line-height:1.7;max-width:220px;">Serving fresh flavors, quality ingredients, and unforgettable dining experiences for every guest.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#services-section">Services</a></li>
+        <li><a href="#">Reservations</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Opening Hours</h4>
+      <ul>
+        <li>Mon – Thu &nbsp;&nbsp; 11 am – 10 pm</li>
+        <li>Friday &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 11 am – 11 pm</li>
+        <li>Saturday &nbsp;&nbsp; 10 am – 11 pm</li>
+        <li>Sunday &nbsp;&nbsp;&nbsp;&nbsp; 10 am – 9 pm</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-line"><span class="fc-icon">📍</span><span>Golden Taste Restaurant, Colombo, Sri Lanka</span></div>
+      <div class="footer-contact-line"><span class="fc-icon">📞</span><span>+94 11 234 5678</span></div>
+      <div class="footer-contact-line"><span class="fc-icon">✉️</span><span>info@goldentaste.lk</span></div>
+      <div class="footer-contact-line"><span class="fc-icon">🌐</span><span>www.goldentaste.lk</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 <span>Golden Taste</span>. All rights reserved. Designed with <span>♥</span> for exceptional dining.
+  </div>
+</footer>
+
+<script>
+  /* Hamburger */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('show');
+  });
+
+  /* Highlight today's row */
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const todayName = days[new Date().getDay()];
+  document.querySelectorAll('#hoursTableBody tr').forEach(row => {
+    if (row.cells[0].textContent.trim() === todayName) {
+      row.classList.add('today');
+    }
+  });
+
+  /* Form Validation */
+  const form = document.getElementById('contactForm');
+
+  function setError(inputId, errId, show) {
+    const input = document.getElementById(inputId);
+    const err   = document.getElementById(errId);
+    input.classList.toggle('error', show);
+    err.classList.toggle('show', show);
+  }
+
+  function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (name.length < 2) {
+      setError('name', 'nameErr', true); valid = false;
+    } else {
+      setError('name', 'nameErr', false);
+    }
+
+    if (!validateEmail(email)) {
+      setError('email', 'emailErr', true); valid = false;
+    } else {
+      setError('email', 'emailErr', false);
+    }
+
+    if (subject.length < 3) {
+      setError('subject', 'subjectErr', true); valid = false;
+    } else {
+      setError('subject', 'subjectErr', false);
+    }
+
+    if (message.length < 20) {
+      setError('message', 'messageErr', true); valid = false;
+    } else {
+      setError('message', 'messageErr', false);
+    }
+
+    if (valid) {
+      form.reset();
+      document.getElementById('successBanner').classList.add('show');
+      setTimeout(() => {
+        document.getElementById('successBanner').classList.remove('show');
+      }, 6000);
+    }
+  });
+
+  /* Clear errors on input */
+  ['name','email','subject','message'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.getElementById(id).classList.remove('error');
+      const errEl = document.getElementById(id + 'Err');
+      if (errEl) errEl.classList.remove('show');
+    });
+  });
+
+  /* Scroll Reveal */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

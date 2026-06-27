@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery & Services – Golden Taste</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --red:    #8B0000;
+      --gold:   #D4AF37;
+      --cream:  #FFF8E7;
+      --dark:   #333333;
+      --red-dk: #6a0000;
+      --gold-lt:#e8c94b;
+      --shadow: 0 4px 24px rgba(0,0,0,.18);
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+    img { display: block; width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ══════════════════════════════
+       NAVBAR
+    ══════════════════════════════ */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--red);
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.5rem; height: 64px;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .04em;
+    }
+    .nav-brand span { color: var(--cream); font-style: italic; }
+
+    .nav-links {
+      display: flex; gap: 0; list-style: none;
+    }
+    .nav-links li a {
+      display: block;
+      padding: .55rem 1.1rem;
+      color: var(--cream);
+      font-size: .88rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      border-radius: 4px;
+      transition: background .2s, color .2s;
+    }
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background: var(--gold);
+      color: var(--red);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--cream); border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; flex-direction: column;
+      background: var(--red-dk);
+      padding: .5rem 1.5rem 1rem;
+    }
+    .mobile-menu a {
+      color: var(--cream); padding: .65rem 0;
+      font-size: .9rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu.show { display: flex; }
+
+    /* ══════════════════════════════
+       HERO BANNER
+    ══════════════════════════════ */
+    
+    .page-hero {
+      position: relative; height: 380px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; 
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(30,0,0,0.78) 0%, rgba(10,0,0,0.68) 100%),
+        url('https://images.unsplash.com/photo-1692197275441-40c874f40385?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')
+        center/cover no-repeat;
+    }
+    .page-hero-frame {
+      position: absolute; inset: 1.5rem;
+      border: 1px solid rgba(212,175,55,0.25); pointer-events: none;
+    }
+    .page-hero-frame::before, .page-hero-frame::after {
+      content: ''; position: absolute;
+      width: 36px; height: 36px; border-color: var(--gold); border-style: solid;
+    }
+    .page-hero-frame::before { top:-1px; left:-1px; border-width: 2px 0 0 2px; }
+    .page-hero-frame::after  { bottom:-1px; right:-1px; border-width: 0 2px 2px 0; }
+
+    .page-hero-content {
+      position: relative; z-index: 2; text-align: center; padding: 0 1.5rem;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--gold);
+      letter-spacing: .04em;
+      position: relative;
+    }
+    .page-hero p {
+      margin-top: .9rem;
+      color: rgba(255,248,231,.8);
+      font-size: 1.05rem; font-weight: 300;
+      max-width: 540px; margin-left: auto; margin-right: auto;
+      position: relative;
+    }
+
+    .breadcrumb {
+        position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+        z-index: 2; font-size: 0.78rem; letter-spacing: 0.1em;
+        color: rgba(255,248,231,0.5);
+    }
+    .breadcrumb span { color: var(--gold); }
+
+    .gold-divider {
+      margin: 1.4rem auto 0;
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      position: relative;
+    }
+
+    /* ══════════════════════════════
+       SECTION WRAPPER
+    ══════════════════════════════ */
+    section { padding: 4.5rem 1.5rem; }
+    .container { max-width: 1200px; margin: auto; }
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--red);
+      margin-bottom: .6rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: #777; font-size: .97rem; font-weight: 300;
+      margin-bottom: 2.8rem;
+    }
+    .section-divider {
+      display: block; width: 60px; height: 3px;
+      background: var(--gold); margin: .8rem auto 2.8rem;
+      border-radius: 2px;
+    }
+
+    /* ══════════════════════════════
+       GALLERY FILTERS
+    ══════════════════════════════ */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: .6rem; margin-bottom: 2.2rem;
+    }
+    .filter-btn {
+      padding: .45rem 1.2rem;
+      border: 2px solid var(--red);
+      background: transparent; color: var(--red);
+      font-family: 'Lato', sans-serif;
+      font-size: .82rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      border-radius: 999px; cursor: pointer;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .filter-btn:hover { transform: translateY(-2px); }
+    .filter-btn.active {
+      background: var(--red); color: var(--cream);
+    }
+
+    /* ══════════════════════════════
+       IMAGE GRID
+    ══════════════════════════════ */
+    #gallery-section { background: var(--cream); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .gallery-item {
+      position: relative; overflow: hidden;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      animation: fadeUp .45s ease both;
+    }
+    .gallery-item.hide { display: none; }
+
+    .gallery-item:nth-child(3n+1) { grid-row: span 1; }
+    .gallery-item:nth-child(3n+2) { grid-row: span 1; }
+    /* tall featured items */
+    @media(min-width:640px) {
+      .gallery-item.featured { grid-row: span 2; }
+    }
+
+    .gallery-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform .45s ease;
+    }
+    .gallery-item.featured .gallery-img { 
+        width: 100%;
+        height: 100%;
+        min-height: 460px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .gallery-item:hover .gallery-img { transform: scale(1.08); }
+
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(139,0,0,.85) 0%, transparent 60%);
+      opacity: 0; transition: opacity .3s;
+      display: flex; align-items: flex-end; padding: 1rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-caption {
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem; font-style: italic;
+    }
+
+    /* ══════════════════════════════
+       LIGHTBOX
+    ══════════════════════════════ */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.88);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox-inner {
+      max-width: 700px; width: 90%;
+      background: var(--dark);
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 8px 60px rgba(0,0,0,.7);
+      transform: scale(.9); transition: transform .3s;
+    }
+    .lightbox.open .lightbox-inner { transform: scale(1); }
+    .lb-ph {
+      height: 340px; width: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 5rem; gap: .6rem;
+    }
+    .lb-info {
+      padding: 1rem 1.4rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .lb-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold); font-size: 1.1rem;
+    }
+    .lb-close {
+      background: var(--red); color: var(--cream);
+      border: none; border-radius: 50%;
+      width: 32px; height: 32px; font-size: 1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ══════════════════════════════
+       SERVICES SECTION
+    ══════════════════════════════ */
+    #services-section { background: #f5ede0; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,.09);
+      transition: transform .3s, box-shadow .3s;
+      border-top: 4px solid var(--gold);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.18);
+    }
+
+    .service-icon-wrap {
+      background: var(--red);
+      padding: 2rem 1.5rem 1.2rem;
+      text-align: center;
+      position: relative;
+    }
+    .service-emoji {
+      font-size: 3.2rem;
+      display: block; margin-bottom: .5rem;
+    }
+    .service-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--red);
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .2rem .7rem; border-radius: 999px;
+    }
+
+    .service-body { padding: 1.5rem; }
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; color: var(--red);
+      margin-bottom: .7rem;
+    }
+    .service-desc {
+      font-size: .92rem; line-height: 1.75;
+      color: #555; margin-bottom: 1.1rem;
+    }
+    .service-features { list-style: none; margin-bottom: 1.4rem; }
+    .service-features li {
+      font-size: .88rem; color: var(--dark);
+      padding: .3rem 0;
+      display: flex; align-items: center; gap: .55rem;
+    }
+    .service-features li::before {
+      content: '✦';
+      color: var(--gold); font-size: .7rem; flex-shrink: 0;
+    }
+    .service-cta {
+      display: inline-block;
+      background: var(--red);
+      color: var(--cream);
+      padding: .55rem 1.4rem;
+      border-radius: 6px;
+      font-size: .85rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      transition: background .2s, transform .15s;
+    }
+    .service-cta:hover {
+      background: var(--red-dk);
+      transform: translateY(-2px);
+    }
+
+    /* ══════════════════════════════
+       STATS BANNER
+    ══════════════════════════════ */
+    .stats-banner {
+      background: var(--red);
+      padding: 3rem 1.5rem;
+    }
+    .stats-inner {
+      max-width: 1100px; margin: auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 1.5rem; text-align: center;
+    }
+    .stat-item { padding: .5rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem; color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      color: rgba(255,248,231,.75);
+      font-size: .83rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      margin-top: .2rem;
+    }
+
+    /* ══════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════ */
+    #testimonials { background: var(--cream); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 1.8rem;
+    }
+    .testi-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.8rem;
+      box-shadow: 0 2px 14px rgba(0,0,0,.07);
+      border-left: 4px solid var(--gold);
+      position: relative;
+    }
+    .testi-quote {
+      font-size: 3rem; line-height: 1;
+      color: var(--gold); opacity: .5;
+      font-family: 'Playfair Display', serif;
+      position: absolute; top: .8rem; right: 1.2rem;
+    }
+    .testi-text {
+      font-size: .93rem; line-height: 1.75;
+      color: #555; font-style: italic;
+      margin-bottom: 1.1rem;
+    }
+    .testi-author {
+      font-weight: 700; color: var(--red);
+      font-size: .9rem;
+    }
+    .testi-stars { color: var(--gold); font-size: .9rem; margin-bottom: .6rem; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: var(--dark);
+      color: rgba(255,248,231,.75);
+    }
+    .footer-top {
+      max-width: 1200px; margin: auto;
+      padding: 3.5rem 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+    }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--gold);
+      margin-bottom: .6rem;
+    }
+    .footer-tagline {
+      font-size: .85rem; font-style: italic;
+      color: rgba(255,248,231,.55);
+      margin-bottom: 1rem;
+    }
+    .footer-col h4 {
+      font-size: .8rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid rgba(212,175,55,.25);
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      font-size: .87rem; margin-bottom: .5rem;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-col ul li a { transition: color .2s; }
+    .footer-contact-line {
+      display: flex; align-items: flex-start; gap: .6rem;
+      font-size: .87rem; margin-bottom: .6rem;
+    }
+    .fc-icon { flex-shrink: 0; color: var(--gold); margin-top: 1px; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      text-align: center;
+      padding: 1.2rem 1.5rem;
+      font-size: .8rem;
+      color: rgba(255,248,231,.4);
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ══════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
+      .gallery-img { height: 150px; }
+      .ph { height: 150px; font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">Golden <span>Taste</span></div>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="home.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="#" class="active">Gallery</a>
+    <a href="#services-section">Services</a>
+    <a href="contact.html">Reservations</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+
+<div class="page-hero">
+<div class="page-hero-bg"></div>
+<div class="page-hero-frame"></div>
+<div class="page-hero-content">
+    <h1>Gallery &amp; Services</h1>
+    <p>Discover the beauty of our restaurant, from signature dishes to elegant dining spaces, and experience the moments that make Golden Taste special.</p>
+</div>
+<div class="breadcrumb">Home &nbsp;/&nbsp; <span>Gallery</span></div>
+</div>
+
+<!-- ═══════════════════ GALLERY ═══════════════════ -->
+<section id="gallery-section">
+  <div class="container">
+    <h2 class="section-title fade-up">Golden Taste Gallery</h2>
+    <p class="section-sub fade-up">Discover a collection of signature dishes, elegant interiors, warm hospitality<br>and unforgettable dining experiences that reflect the true essence of Golden Taste Restaurant.</p>
+    <span class="section-divider fade-up"></span>
+
+    <div class="filter-bar fade-up">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="interior">Interior</button>
+      <button class="filter-btn" data-filter="food">Food</button>
+      <button class="filter-btn" data-filter="events">Events</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Interior -->
+      <div class="gallery-item featured" data-cat="interior">
+        <img src="https://plus.unsplash.com/premium_photo-1745946640161-01dda3002d48?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Main Dining Hall">
+        <div class="gallery-overlay"><span class="gallery-caption">Main Dining Hall</span></div>
+      </div>
+      <div class="gallery-item" data-cat="interior">
+        <img src="https://images.unsplash.com/photo-1544856890-7fdbecf97726?q=80&w=832&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Signature Dishes">
+        <div class="gallery-overlay"><span class="gallery-caption">Signature Dishes</span></div>
+      </div>
+      <div class="gallery-item" data-cat="interior">
+        <img src="https://plus.unsplash.com/premium_photo-1727456097885-babe458a054c?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Lounge Seating">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Lounge Seating</span></div>
+      </div>
+      <div class="gallery-item" data-cat="interior">
+        <img src="https://plus.unsplash.com/premium_photo-1724707432306-d0c30519e2db?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Private Dining Room">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Private Dining Room</span></div>
+      </div>
+
+      <!-- Food -->
+      <div class="gallery-item featured" data-cat="food">
+        <img src="https://images.unsplash.com/photo-1722068117281-b401dd25d4d7?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Signature Steak">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Signature Steak</span></div>
+      </div>
+      <div class="gallery-item" data-cat="food">
+        <img src="https://plus.unsplash.com/premium_photo-1677000666761-ff476a65c8ba?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Pasta al Tartufo">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Pasta al Tartufo</span></div>
+      </div>
+      <div class="gallery-item" data-cat="food">
+        <img src="https://plus.unsplash.com/premium_photo-1668143363099-1d9e04d4a3f7?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Lobster Bisque">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Lobster Bisque</span></div>
+      </div>
+      <div class="gallery-item" data-cat="food">
+        <img src="https://plus.unsplash.com/premium_photo-1673018258915-03fb19c69d72?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Signature Dessert">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Signature Dessert</span></div>
+      </div>
+      <div class="gallery-item" data-cat="food">
+        <img src="https://plus.unsplash.com/premium_photo-1668146927669-f2edf6e86f6f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Sashimi Platter">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Sashimi Platter</span></div>
+      </div>
+
+      <!-- Events -->
+      <div class="gallery-item featured" data-cat="events">
+        <img src="https://plus.unsplash.com/premium_photo-1673809128797-d34a24838f7f?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Grand Birthday Gala">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Grand Birthday Gala</span></div>
+      </div>
+      <div class="gallery-item" data-cat="events">
+        <img src="https://plus.unsplash.com/premium_photo-1664530452611-69a2895ce19d?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Wedding Reception">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Wedding Reception</span></div>
+      </div>
+      <div class="gallery-item" data-cat="events">
+        <img src="https://images.unsplash.com/photo-1768508949921-9ef52e81bf1b?q=80&w=691&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="gallery-img" alt="Corporate Banquet">
+
+        <div class="gallery-overlay"><span class="gallery-caption">Corporate Banquet</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ STATS ═══════════════════ -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="1200">0</span>
+      <div class="stat-label">Happy Guests Monthly</div>
+    </div>
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="15">0</span>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="48">0</span>
+      <div class="stat-label">Signature Dishes</div>
+    </div>
+    <div class="stat-item fade-up">
+      <span class="stat-num" data-target="320">0</span>
+      <div class="stat-label">Events Hosted</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<section id="services-section">
+  <div class="container">
+    <h2 class="section-title fade-up">Our Services</h2>
+    <p class="section-sub fade-up">Enjoy exceptional dining experiences and personalized event services designed to make every occasion memorable.</p>
+    <span class="section-divider fade-up"></span>
+
+    <div class="services-grid">
+
+      <!-- Catering -->
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap">
+          <span class="service-emoji">🍽️</span>
+          <span class="service-badge">CATERING</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Catering Services</h3>
+          <p class="service-desc">Bring the authentic flavors of Golden Taste to your special event. Our professional catering team delivers fresh, delicious meals and exceptional service for gatherings of all sizes.</p>
+          <ul class="service-features">
+            <li>Custom menus for every occasion</li>
+            <li>Freshly prepared dishes using quality ingredients</li>
+            <li>Professional catering and serving staff</li>
+            <li>Suitable for small and large events</li>
+            <li>Vegetarian and special dietary options available</li>
+          </ul>
+          <a href="#" class="service-cta">Enquire Now</a>
+        </div>
+      </div>
+
+      <!-- Birthday -->
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap">
+          <span class="service-emoji">🎂</span>
+          <span class="service-badge">CELEBRATION</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Birthday Party Arrangements</h3>
+          <p class="service-desc">Celebrate your special day with a memorable birthday experience at Golden Taste. From decorations to customized menus, we take care of every detail so you can enjoy the celebration.</p>
+          <ul class="service-features">
+            <li>Birthday-themed decorations</li>
+            <li>Custom cake arrangements</li>
+            <li>Dedicated event support</li>
+            <li>Special food and beverage packages</li>
+            <li>Photo-friendly celebration setup</li>
+          </ul>
+          <a href="#" class="service-cta">Plan My Party</a>
+        </div>
+      </div>
+
+      <!-- Family Events -->
+      <div class="service-card fade-up">
+        <div class="service-icon-wrap">
+          <span class="service-emoji">👨‍👩‍👧‍👦</span>
+          <span class="service-badge">FAMILY</span>
+        </div>
+        <div class="service-body">
+          <h3 class="service-title">Family Events</h3>
+          <p class="service-desc">Gather your loved ones and create lasting memories in a warm and welcoming atmosphere. Perfect for reunions, anniversaries, and family celebrations.</p>
+          <ul class="service-features">
+            <li>Comfortable family dining spaces</li>
+            <li>Special menus for all age groups</li>
+            <li>Sharing platters for large gatherings</li>
+            <li>Flexible seating arrangements</li>
+            <li>Friendly and attentive service</li>
+          </ul>
+          <a href="#" class="service-cta">Book a Gathering</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <h2 class="section-title fade-up">What Our Customers Say</h2>
+    <p class="section-sub fade-up">Hear from our valued guests who enjoyed the flavors and hospitality of Golden Taste.</p>
+    <span class="section-divider fade-up"></span>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">The food was absolutely delicious and the service was excellent. Golden Taste is now our favorite place for family dinners.</p>
+        <div class="testi-author">— Nimal S., Colombo</div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">We celebrated a birthday here and everything was perfectly arranged. The staff were friendly and the food exceeded our expectations.</p>
+        <div class="testi-author">— Rashmi D., Negombo</div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">A wonderful dining experience with a warm atmosphere and amazing dishes. Highly recommended for special occasions.</p>
+        <div class="testi-author">— Kavindi P., Gampaha</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Golden Taste</div>
+      <div class="footer-tagline">Authentic Flavors · Fine Dining</div>
+      <p style="font-size:.85rem;line-height:1.7;max-width:220px;">Serving fresh flavors, quality ingredients, and unforgettable dining experiences for every guest.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#services-section">Services</a></li>
+        <li><a href="#">Reservations</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Opening Hours</h4>
+      <ul>
+        <li>Mon – Thu &nbsp;&nbsp; 11 am – 10 pm</li>
+        <li>Friday &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 11 am – 11 pm</li>
+        <li>Saturday &nbsp;&nbsp; 10 am – 11 pm</li>
+        <li>Sunday &nbsp;&nbsp;&nbsp;&nbsp; 10 am – 9 pm</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-line"><span class="fc-icon">📍</span><span>Golden Taste Restaurant, Colombo, Sri Lanka</span></div>
+      <div class="footer-contact-line"><span class="fc-icon">📞</span><span>+94 11 234 5678</span></div>
+      <div class="footer-contact-line"><span class="fc-icon">✉️</span><span>info@goldentaste.lk</span></div>
+      <div class="footer-contact-line"><span class="fc-icon">🌐</span><span>www.goldentaste.lk</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 <span>Golden Taste</span>. All rights reserved. Designed with <span>♥</span> for exceptional dining.
+  </div>
+</footer>
+
+<!-- ═══════════════════ LIGHTBOX ═══════════════════ -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner" id="lbInner">
+    <div class="lb-ph c1" id="lbPh">🍷</div>
+    <div class="lb-info">
+      <span class="lb-title" id="lbTitle">Photo Title</span>
+      <button class="lb-close" id="lbClose">✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── Hamburger ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('show');
+  });
+
+  /* ── Gallery Filter ── */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      galleryItems.forEach(item => {
+        const match = filter === 'all' || item.dataset.cat === filter;
+        item.classList.toggle('hide', !match);
+      });
+    });
+  });
+
+  /* ── Lightbox ── */
+  const lightbox = document.getElementById('lightbox');
+  const lbPh    = document.getElementById('lbPh');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbClose = document.getElementById('lbClose');
+
+  galleryItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('.gallery-img');
+    const cap = item.querySelector('.gallery-caption').textContent;
+
+    lbPh.innerHTML = '';
+    const clone = img.cloneNode(true);
+    clone.style.width = '100%';
+    clone.style.height = '100%';
+    clone.style.objectFit = 'cover';
+
+    lbPh.appendChild(clone);
+    lbTitle.textContent = cap;
+
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+  const closeLb = () => {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+  lbClose.addEventListener('click', closeLb);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+  /* ── Scroll Reveal ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ── Counter Animation ── */
+  const countObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = +el.dataset.target;
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current.toLocaleString();
+        if (current >= target) clearInterval(timer);
+      }, 25);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => countObserver.observe(el));
+</script>
+</body>
+</html>
